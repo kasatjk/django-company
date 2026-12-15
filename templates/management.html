@@ -1,6 +1,76 @@
 {% extends "base.html" %}
 
+{% block title %}Команда Snap.edu{% endblock %}
+
 {% block content %}
-    <h1>Management</h1>
-    <p>Company management and leadership.</p>
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Наша команда
+        </span>
+        <h1 class="page-header__title">Команда, яка розвиває <span class="text-accent">Snap.edu</span></h1>
+        <p class="page-header__lead">
+            Викладачі, дослідники штучного інтелекту та фахівці з технологій створюють зручніший шлях до знань.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <article class="card corner-ticks">
+                <div class="leader-card__head">
+                    <div class="leader-avatar">DP</div>
+                    <div>
+                        <div class="leader-role">Генеральний директор</div>
+                        <h2 class="card__title">Данило Павлюк</h2>
+                    </div>
+                </div>
+                <p class="card__text">
+                    Раніше керував освітніми продуктами для понад 400 тисяч студентів технічних і природничих напрямів.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive">
+                <div class="leader-card__head">
+                    <div class="leader-avatar">PD</div>
+                    <div>
+                        <div class="leader-role">Технічний директор</div>
+                        <h2 class="card__title">Павлюк Данило</h2>
+                    </div>
+                </div>
+                <p class="card__text">
+                    Керує розробкою систем машинного навчання, синхронізацією звуку та швидким відтворенням відео.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive">
+                <div class="leader-card__head">
+                    <div class="leader-avatar">DV</div>
+                    <div>
+                        <div class="leader-role">Керівниця напряму освітніх досліджень</div>
+                        <h2 class="card__title">Данило Вадимович</h2>
+                    </div>
+                </div>
+                <p class="card__text">
+                    Когнітивний психолог, відповідає за підходи до запам’ятовування, повторення матеріалу та оцінювання точності навчального контенту Snap.edu.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive">
+                <div class="leader-card__head">
+                    <div class="leader-avatar">PDV</div>
+                    <div>
+                        <div class="leader-role">Керівник платформи й дизайну</div>
+                        <h2 class="card__title">Павлюк Д. В. </h2>
+                    </div>
+                </div>
+                <p class="card__text">
+                    Розробляє Snap Studio, інтеграції із системами керування навчанням і зрозумілий дизайн для зосередженого навчання.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,6 +1,61 @@
 {% extends "base.html" %}
 
+{% block title %}Історія Snap.edu{% endblock %}
+
 {% block content %}
-    <h1>About History</h1>
-    <p>Our company heritage and historical milestones.</p>
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Історія компанії
+        </span>
+        <h1 class="page-header__title">Від дослідницької ідеї до <span class="text-accent">Snap.edu</span></h1>
+        <p class="page-header__lead">
+            Події, що визначили розвиток Snap.edu та нашу освітню мету.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="timeline">
+            <article class="timeline-item sharp-box--interactive">
+                <div class="timeline-item__year">2023 · Початок досліджень</div>
+                <h2 class="card__title">Перші досліди зі скороченням лекцій</h2>
+                <p class="card__text" style="margin-top: 8px;">
+                    Команду заснували дослідники комп’ютерної лінгвістики та машинного зору, помітивши, що студенти витрачають понад 60% часу на пошук потрібних моментів у записах лекцій.
+                </p>
+            </article>
+
+            <article class="timeline-item sharp-box--interactive">
+                <div class="timeline-item__year">2024 · Перші університети</div>
+                <h2 class="card__title">До проєкту долучилися 12 університетських підрозділів</h2>
+                <p class="card__text" style="margin-top: 8px;">
+                    Перший автоматичний генератор Snap запрацював на курсах фізики та органічної хімії, удвічі спростивши повторення перед іспитами.
+                </p>
+            </article>
+
+            <article class="timeline-item sharp-box--interactive">
+                <div class="timeline-item__year">2025 · Нові можливості</div>
+                <h2 class="card__title">Розпізнавання записів на дошці та формул</h2>
+                <p class="card__text" style="margin-top: 8px;">
+                    Додали розпізнавання тексту й схем, щоб виокремлювати рукописні виведення формул і поєднувати їх із чіткими голосовими поясненнями.
+                </p>
+            </article>
+
+            <article class="timeline-item corner-ticks">
+                <div class="timeline-item__year">2026 · Snap.edu Studio</div>
+                <h2 class="card__title">Короткі навчальні відео для кожного курсу</h2>
+                <p class="card__text" style="margin-top: 8px;">
+                    Запустили Snap Studio — створення коротких відео в браузері, інтеграції із системами керування навчанням і формати для повторення понять, підготовки до іспиту та візуального огляду.
+                </p>
+            </article>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn btn--primary" href="{% url 'home' %}#snap-demo">Переглянути Snap Studio &rarr;</a>
+            <a class="btn" href="{% url 'about' %}">&larr; Про нас</a>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,22 +1,100 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Company Information{% endblock %}</title>
+    <title>{% block title %}Snap.edu — короткі навчальні відео{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'news:index' %}">News</a></li>
-            <li><a href="{% url 'management' %}">Management</a></li>
-            <li><a href="{% url 'about' %}">About</a></li>
-            <li><a href="{% url 'contacts:index' %}">Contacts</a></li>
-        </ul>
-    </nav>
-    <main>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand__mark" aria-hidden="true">
+                    <span>S</span>
+                </span>
+                <span>SNAP<span class="text-accent">.EDU</span></span>
+                <span class="brand__tag">освіта</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+                Меню
+            </button>
+
+            <nav class="site-nav" id="siteNav" aria-label="Головна навігація">
+                <ul>
+                    <li>
+                        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Головна</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'news:index' %}" class="{% if request.resolver_match.app_name == 'news' %}is-active{% endif %}">Новини</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'management' %}" class="{% if 'management' in request.resolver_match.url_name %}is-active{% endif %}">Команда</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'about-catchall' %}is-active{% endif %}">Про нас</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'about-history' %}" class="{% if request.resolver_match.url_name == 'about-history' %}is-active{% endif %}">Історія</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'contacts:index' %}" class="{% if request.resolver_match.app_name == 'contacts' %}is-active{% endif %}">Контакти</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="nav-cta" href="{% url 'home' %}#snap-demo">Спробувати демо Snap &rarr;</a>
+        </div>
+    </header>
+
+    <main class="site-main">
         {% block content %}{% endblock %}
     </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <a class="brand" href="{% url 'home' %}">
+                    <span class="brand__mark" aria-hidden="true">
+                        <span>S</span>
+                    </span>
+                    <span>SNAP<span class="text-accent">.EDU</span></span>
+                </a>
+                <p class="text-secondary" style="margin-top: 14px; max-width: 340px; font-size: 0.92rem;">
+                    Snap.edu допомагає перетворювати довгі лекції на короткі відео для повторення й кращого засвоєння матеріалу.
+                </p>
+            </div>
+
+            <div>
+                <h2 class="site-footer__title">Платформа</h2>
+                <ul class="site-footer__links">
+                    <li><a href="{% url 'home' %}">Демо Snap Studio</a></li>
+                    <li><a href="{% url 'news:index' %}">Новини й оновлення</a></li>
+                    <li><a href="{% url 'contacts:index' %}">Запросити пілот</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="site-footer__title">Компанія</h2>
+                <ul class="site-footer__links">
+                    <li><a href="{% url 'about' %}">Про Snap.edu</a></li>
+                    <li><a href="{% url 'about-history' %}">Історія компанії</a></li>
+                    <li><a href="{% url 'management' %}">Команда</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container site-footer__bottom">
+            <span>&copy; 2026 Snap.edu Inc. Усі права захищені.</span>
+            <span>Платформа працює · версія 2.4</span>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/demo.js' %}"></script>
 </body>
 </html>

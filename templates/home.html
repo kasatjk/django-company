@@ -1,6 +1,172 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}Snap.edu — перетворюйте лекції на короткі відео{% endblock %}
 
 {% block content %}
-    <h1>Home</h1>
-    <p>Welcome to our company website.</p>
+<section class="hero">
+    <div class="container hero__grid">
+        <div>
+            <span class="kicker">
+                <span class="kicker__dot" aria-hidden="true"></span>
+                Короткі навчальні відео
+            </span>
+            <h1 class="hero__title">
+                Перетворюйте години лекцій на <span class="text-accent">один Snap.</span>
+            </h1>
+            <p class="hero__subtitle">
+                Snap.edu аналізує записи лекцій, виокремлює головне й створює коротке відео Snap — зручне для повторення та кращого запам’ятовування.
+            </p>
+
+            <div class="hero__actions">
+                <a class="btn" href="{% url 'about' %}">Як працює Snap.edu</a>
+            </div>
+
+            <div class="hero__stats" aria-label="Показники Snap.edu">
+                <div class="stat-cell">
+                    <div class="stat-cell__value">4,2×</div>
+                    <div class="stat-cell__label">швидше повторення понять</div>
+                </div>
+                <div class="stat-cell">
+                    <div class="stat-cell__value">100%</div>
+                    <div class="stat-cell__label">засвоєння матеріалу</div>
+                </div>
+                <div class="stat-cell">
+                    <div class="stat-cell__value">&le; 30 с</div>
+                    <div class="stat-cell__label">тривалість відео Snap</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-studio corner-ticks" id="snap-demo">
+            <div id="snapDemoStudio">
+                <div class="demo-studio__topbar">
+                    <span class="demo-studio__status">
+                        <span class="status-dot" id="demoStatusDot" aria-hidden="true"></span>
+                        <span id="demoStatusText">Демо Snap.edu · готове</span>
+                    </span>
+                    <span class="text-secondary">Навчальний приклад</span>
+                </div>
+
+                <div class="demo-studio__body">
+                    <!-- Stage 1: One prepared example -->
+                    <div id="demoStageExample">
+                        <div class="demo-example">
+                            <div class="demo-example__label">Приклад лекції</div>
+                            <div class="demo-example__title">Розробка вебдодатків з використанням Python</div>
+                            <div class="demo-example__meta">Лекція 3 год · відео для повторення 30 с</div>
+                        </div>
+
+                        <div class="demo-studio__footer">
+                            <span class="demo-note">Демо на прикладі · без завантаження файлів</span>
+                            <button type="button" class="btn btn--primary" id="demoGenerateBtn">
+                                Створити коротке відео &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Preparing the example -->
+                    <div id="demoStageProcess" class="demo-processing" hidden>
+                        <div class="progress-track" role="progressbar" aria-label="Підготовка відео" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="demoProgressTrack">
+                            <div class="progress-fill" id="demoProgressFill"></div>
+                        </div>
+
+                        <ul class="process-steps">
+                            <li data-process-step="1">Аналізуємо лекцію та слайди</li>
+                            <li data-process-step="2">Виділяємо найважливіші поняття</li>
+                            <li data-process-step="3">Створюємо стислий навчальний відеофрагмент</li>
+                            <li data-process-step="4">Готуємо приклад до перегляду</li>
+                        </ul>
+                    </div>
+
+                    <!-- Stage 3: Prepared example video -->
+                    <div id="demoStageResult" hidden>
+                        <div class="snap-result__header">
+                            <span class="snap-badge">Відео готове до перегляду</span>
+                            <span class="mono text-secondary" id="snapSourceLabel" style="font-size: 0.78rem;"></span>
+                        </div>
+
+                        <div class="snap-video-frame corner-ticks">
+                            <video id="snapOutputVideo" controls playsinline preload="metadata" width="640" height="360" aria-label="Коротке відео про корпускулярно-хвильовий дуалізм">
+                                <source src="/assets/videos/1215.mp4" type="video/mp4">
+                                Ваш браузер не підтримує відтворення відео.
+                            </video>
+                        </div>
+
+                        <div class="snap-telemetry">
+                            <div class="snap-telemetry__item">
+                                <div class="snap-telemetry__label">Тривалість</div>
+                                <div class="snap-telemetry__val" id="snapRatioLabel">3 год &rarr; 24 с</div>
+                            </div>
+                            <div class="snap-telemetry__item">
+                                <div class="snap-telemetry__label">Формат</div>
+                                <div class="snap-telemetry__val" id="snapModeLabel">Головне поняття лекції</div>
+                            </div>
+                            <div class="snap-telemetry__item">
+                                <div class="snap-telemetry__label">Приклад відео</div>
+                                <div class="snap-telemetry__val text-accent">Snap.edu</div>
+                            </div>
+                        </div>
+
+                        <div class="snap-result__actions">
+                            <button type="button" class="btn btn--primary" id="demoResetBtn">Повернутися до прикладу</button>
+                            <a class="btn" href="/assets/videos/1215.mp4" download="snap-edu-1215.mp4">Завантажити відео (MP4)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="kicker">
+                    <span class="kicker__dot" aria-hidden="true"></span>
+                    Як це працює
+                </span>
+                <h2 class="section-head__title">Як Snap.edu допомагає краще запам’ятовувати</h2>
+                <p class="section-head__sub">Для насичених навчальних програм, підготовки до іспитів і занять у різному форматі.</p>
+            </div>
+            <a class="btn btn--sm" href="{% url 'about-history' %}">Історія Snap.edu &rarr;</a>
+        </div>
+
+        <div class="grid-3">
+            <article class="card sharp-box--interactive">
+                <div class="card__num">
+                    <span>01 · Головне в лекції</span>
+                    <span>Звук і слайди</span>
+                </div>
+                <h3 class="card__title">Лише важливі поняття</h3>
+                <p class="card__text">
+                    Snap.edu розпізнає зміну тем, записи на дошці та важливі акценти викладача, щоб прибрати зайве й зберегти зміст.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive">
+                <div class="card__num">
+                    <span>02 · Легше повторювати</span>
+                    <span>Закріплення знань</span>
+                </div>
+                <h3 class="card__title">Навчання через повторення</h3>
+                <p class="card__text">
+                    Кожне відео поєднує важливі кадри з короткими поясненнями — годинний запис стає зручним 15-секундним повторенням.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive">
+                <div class="card__num">
+                    <span>03 · Для закладів освіти</span>
+                    <span>Інтеграція</span>
+                </div>
+                <h3 class="card__title">Звичний процес для викладачів</h3>
+                <p class="card__text">
+                    Викладачі користуються наявними записами лекцій, а Snap.edu створює до кожної теми коротке відео для повторення.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
 {% endblock %}

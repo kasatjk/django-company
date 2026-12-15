@@ -1,6 +1,64 @@
 {% extends "base.html" %}
 
+{% block title %}Новини Snap.edu{% endblock %}
+
 {% block content %}
-<h1>News</h1>
-<p>Latest company announcements and news articles.</p>
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Новини Snap.edu
+        </span>
+        <h1 class="page-header__title">Оновлення та <span class="text-accent">нові досягнення</span></h1>
+        <p class="page-header__lead">
+            Новини про продукт, освітні дослідження та співпрацю Snap.edu з навчальними закладами.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar" role="group" aria-label="Фільтрувати новини за категорією">
+            <button type="button" class="filter-btn is-active" data-news-filter="all">Усі новини</button>
+            <button type="button" class="filter-btn" data-news-filter="product">Продукт</button>
+            <button type="button" class="filter-btn" data-news-filter="research">Дослідження</button>
+            <button type="button" class="filter-btn" data-news-filter="partnerships">Партнерства</button>
+        </div>
+
+        <div class="grid-3">
+            <article class="card corner-ticks" data-news-category="product">
+                <div class="news-meta">
+                    <span class="news-tag">ПРОДУКТ</span>
+                    <span>ГРУ 2026</span>
+                </div>
+                <h2 class="card__title">У Snap Studio 2.4 з’явилися режими понять і підготовки до іспиту</h2>
+                <p class="card__text">
+                    Тепер для кожної записаної лекції можна створити відео з поясненням понять, коротке повторення перед іспитом або наочний огляд схем.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive" data-news-category="research">
+                <div class="news-meta">
+                    <span class="news-tag">ДОСЛІДЖЕННЯ</span>
+                    <span>ЛИС 2026</span>
+                </div>
+                <h2 class="card__title">Дослідження: 92% студентів згадали поняття після 15-секундних відео</h2>
+                <p class="card__text">
+                    Осіннє дослідження за участю 3 400 студентів показало, що короткі відео Snap допомагають краще засвоїти матеріал лекцій.
+                </p>
+            </article>
+
+            <article class="card sharp-box--interactive" data-news-category="partnerships">
+                <div class="news-meta">
+                    <span class="news-tag">ПАРТНЕРСТВА</span>
+                    <span>ЖОВ 2026</span>
+                </div>
+                <h2 class="card__title">Snap.edu співпрацює з 45 інженерними факультетами Європи та США</h2>
+                <p class="card__text">
+                    Інтеграції з Canvas і Moodle дають змогу викладачам створювати короткі перевірені відео одразу після додавання щотижневих записів лекцій.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
 {% endblock %}

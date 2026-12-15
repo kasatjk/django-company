@@ -1,6 +1,92 @@
 {% extends "base.html" %}
 
+{% block title %}Контакти Snap.edu{% endblock %}
+
 {% block content %}
-<h1>Contacts</h1>
-<p>Contact information and inquiry details.</p>
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Контакти й пілотні проєкти
+        </span>
+        <h1 class="page-header__title">Зв’яжіться з <span class="text-accent">Snap.edu</span></h1>
+        <p class="page-header__lead">
+            Обговоріть пілотний проєкт для університету, документацію інтерфейсу API або співпрацю з нашою освітньою командою.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <div style="display: grid; gap: 20px; align-content: start;">
+                <article class="card sharp-box--interactive">
+                    <div class="card__num"><span>Підтримка</span></div>
+                    <h2 class="card__title">Співпраця з освітніми закладами</h2>
+                    <p class="card__text">
+                        sunmeat@gmail.com &middot; Допомога університетам, навчальним програмам і школам із природничих та технічних напрямів.
+                    </p>
+                </article>
+
+                <article class="card sharp-box--interactive">
+                    <div class="card__num"><span>Наші офіси</span></div>
+                    <h2 class="card__title">Одеса-Мама</h2>
+                    <p class="card__text">
+                        вулиця Садова, 3, Одеса, Одеська Область, Україна &middot; Цілодобово.
+                    </p>
+                </article>
+
+                <article class="card sharp-box--interactive">
+                    <div class="card__num"><span>Демо</span></div>
+                    <h2 class="card__title">Хочете побачити Snap у дії?</h2>
+                    <p class="card__text">
+                        Перегляньте інтерактивне демо перетворення лекції на Snap просто у браузері — реєструватися не потрібно.
+                    </p>
+                    <div>
+                        <a class="btn btn--sm" href="{% url 'home' %}#snap-demo">Відкрити демо Snap &rarr;</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="card corner-ticks">
+                <div class="card__num">
+                    <span>Форма звернення</span>
+                    <span>Відповідь до 24 годин</span>
+                </div>
+                <h2 class="card__title">Напишіть нам</h2>
+
+                <div class="alert-banner" id="contactSuccessAlert" hidden></div>
+
+                <form class="form-stack" id="contactDemoForm">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="contactName">Ім’я та прізвище</label>
+                        <input type="text" id="contactName" name="name" placeholder="Oleksandr Zahoruiko" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactEmail">Робоча або навчальна електронна пошта</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="alex@itstep.org" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactTopic">Тема звернення</label>
+                        <select id="contactTopic" name="topic">
+                            <option value="campus-pilot">Пілотний проєкт для університету або підрозділу</option>
+                            <option value="api-access">Доступ до відеоінтерфейсу Snap</option>
+                            <option value="press">Медіа та партнерство</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactMessage">Повідомлення</label>
+                        <textarea id="contactMessage" name="message" rows="4" placeholder="Розкажіть про ваші курси, записи лекцій або систему керування навчанням…" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary">Надіслати повідомлення &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

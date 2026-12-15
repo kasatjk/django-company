@@ -1,7 +1,70 @@
 {% extends "base.html" %}
 
+{% block title %}Про Snap.edu{% endblock %}
+
 {% block content %}
-    <h1>About Us</h1>
-    <p>Overview of our company and mission.</p>
-    <a href="{% url 'about-history' %}">History</a>
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Про Snap.edu
+        </span>
+        <h1 class="page-header__title">ШІ, що поважає час кожного, хто навчається</h1>
+        <p class="page-header__lead">
+            Snap.edu створює технології, що перетворюють лекції на короткі змістовні відео для університетів, навчальних програм і самостійного навчання.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <article class="card corner-ticks">
+                <div class="card__num">
+                    <span>Наша мета</span>
+                    <span>Навчання на першому місці</span>
+                </div>
+                <h2 class="card__title">Навіщо ми створюємо короткі навчальні відео</h2>
+                <p class="card__text">
+                    Студентам часто бракує не матеріалів, а часу розібратися в довгих записах лекцій перед іспитами. Snap.edu допомагає швидко повторити головне за допомогою коротких наочних відео.
+                </p>
+                <div style="margin-top: auto; padding-top: 12px;">
+                    <a class="btn btn--primary btn--sm" href="{% url 'about-history' %}">Наша історія &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__num">
+                    <span>Як працює Snap.edu</span>
+                    <span>Аналіз звуку й зображення</span>
+                </div>
+                <h2 class="card__title">Звук, зображення та навчальна програма</h2>
+                <p class="card__text">
+                    На відміну від звичайного стислого переказу відео, Snap.edu враховує формули, схеми на слайдах і темп викладання, щоб зберегти зміст у кожному 15-секундному Snap.
+                </p>
+                <div style="margin-top: auto; padding-top: 12px;">
+                    <a class="btn btn--sm" href="{% url 'home' %}#snap-demo">Переглянути демо Snap &rarr;</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="grid-3" style="margin-top: 24px;">
+            <div class="card sharp-box--interactive">
+                <div class="card__num"><span>Результати</span></div>
+                <div class="stat-cell__value">180+</div>
+                <p class="card__text">Навчальних підрозділів тестують Snap.edu у природничих науках, медицині та економіці.</p>
+            </div>
+            <div class="card sharp-box--interactive">
+                <div class="card__num"><span>Створені відео</span></div>
+                <div class="stat-cell__value">2,8 млн</div>
+                <p class="card__text">Коротких відео Snap створено на основі записів навчальних курсів.</p>
+            </div>
+            <div class="card sharp-box--interactive">
+                <div class="card__num"><span>Точність</span></div>
+                <div class="stat-cell__value">100%</div>
+                <p class="card__text">Точність формул і термінів перевірено викладачами.</p>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
