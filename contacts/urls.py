@@ -5,5 +5,7 @@ app_name = 'contacts'
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('<path:_>', views.index, name='catchall'),
+    path('ukraine/', views.ukraine, name='ukraine'),
+    path('kosovo/', views.kosovo, name='kosovo'),
+    path('transnistria/', views.transnistria, name='transnistria'),
 ]

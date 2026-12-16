@@ -34,7 +34,7 @@
     });
   }
 
-  // Contacts form interactive preview submission (contacts/index.html)
+  // Contacts form interactive preview submission (contacts/region.html)
   const contactForm = document.getElementById('contactDemoForm');
   const contactAlert = document.getElementById('contactSuccessAlert');
   if (contactForm && contactAlert) {

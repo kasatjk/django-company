@@ -15,3 +15,7 @@ def about(request, _=None):
 
 def about_history(request):
     return render(request, 'about_history.html')
+
+
+def not_found(request, exception=None, **kwargs):
+    return render(request, '404.html', status=404)

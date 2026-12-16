@@ -5,5 +5,4 @@ app_name = 'news'
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('<path:_>', views.index, name='catchall'),
 ]

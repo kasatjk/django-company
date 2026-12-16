@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Сторінку не знайдено — Snap.edu{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            Помилка 404
+        </span>
+        <h1 class="page-header__title">Сторінку <span class="text-accent">не знайдено</span></h1>
+        <p class="page-header__lead">
+            Можливо, адресу введено неправильно або сторінку переміщено.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <article class="card corner-ticks">
+            <div class="card__num"><span>Код відповіді</span><span>404</span></div>
+            <h2 class="card__title">Повернімося до навчання</h2>
+            <p class="card__text">Перейдіть на головну сторінку або відкрийте контакти, щоб знайти потрібну інформацію.</p>
+            <div>
+                <a class="btn btn--primary btn--sm" href="{% url 'home' %}">На головну &rarr;</a>
+                <a class="btn btn--sm" href="{% url 'contacts:index' %}">Контакти</a>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

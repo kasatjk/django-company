@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
+            {% block page_kicker %}Контакти й пілотні проєкти{% endblock %}
+        </span>
+        <h1 class="page-header__title">Зв’яжіться з <span class="text-accent">Snap.edu {% block region_name %}{% endblock %}</span></h1>
+        <p class="page-header__lead">{% block page_lead %}{% endblock %}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <article class="card sharp-box--interactive">
+                <div class="card__num"><span>Інформація про регіон</span></div>
+                <h2 class="card__title">{% block office_title %}{% endblock %}</h2>
+                <p class="card__text">{% block office_details %}{% endblock %}</p>
+            </article>
+
+            <article class="card corner-ticks">
+                <div class="card__num">
+                    <span>Форма звернення</span>
+                    <span>Відповідь до 24 годин</span>
+                </div>
+                <div class="alert-banner" id="contactSuccessAlert" hidden></div>
+                <h2 class="card__title">Напишіть нам</h2>
+
+                <form class="form-stack" id="contactDemoForm">
+                    {% csrf_token %}
+                    <div class="field">
+                        <label for="contactName">Ім’я та прізвище</label>
+                        <input type="text" id="contactName" name="name" placeholder="Oleksandr Zahoruiko" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactEmail">Робоча або навчальна електронна пошта</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="alex@itstep.org" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactTopic">Тема звернення</label>
+                        <select id="contactTopic" name="topic">
+                            <option value="campus-pilot">Пілотний проєкт для університету або підрозділу</option>
+                            <option value="api-access">Доступ до відеоінтерфейсу Snap</option>
+                            <option value="press">Медіа та партнерство</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="contactMessage">Повідомлення</label>
+                        <textarea id="contactMessage" name="message" rows="4" placeholder="Розкажіть про ваші курси, записи лекцій або систему керування навчанням…" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary">Надіслати повідомлення &rarr;</button>
+                </form>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}
